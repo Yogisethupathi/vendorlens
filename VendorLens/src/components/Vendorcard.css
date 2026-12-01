@@ -99,3 +99,17 @@
 .crud-btn-delete:hover {
   background-color: #fca5a5;
 }
+
+.crud-btn-edit {
+  padding: 5px 10px;
+  background-color: #dbeafe;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.crud-btn-edit:hover {
+  background-color: #bfdbfe;
+}

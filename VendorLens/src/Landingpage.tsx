@@ -1,37 +1,31 @@
 import { useNavigate } from "react-router-dom"
 
+
 export default function Landingpage() {
+    //navigate 
     const navigate = useNavigate()
 
     const Login = () => {
         navigate("/Login")
     }
-
+//end
     return (
-        <div style={{ padding: "40px 24px", maxWidth: "800px", margin: "0 auto", fontFamily: "sans-serif" }}>
-            <header style={{ marginBottom: "24px" }}>
-                <h1 style={{ fontSize: "32px", color: "#0f172a", margin: "0 0 8px 0" }}>Vendor Lens</h1>
+        <div className="py-10 px-6 max-w-3xl mx-auto font-sans">
+            <header className="mb-6">
+                <h1 className="text-3xl font-bold text-slate-900 mb-2">Vendor Lens</h1>
             </header>
-            <main style={{ marginBottom: "24px" }}>
-                <div style={{ fontSize: "18px", fontWeight: "500", color: "#334155", marginBottom: "8px" }}>
+            <main className="mb-6">
+                <div className="text-lg font-medium text-slate-700 mb-2">
                     Welocme to my mern project !!!!
                 </div>
-                <p style={{ color: "#64748b", lineHeight: "1.6" }}>
+                <p className="text-slate-500 leading-relaxed">
                     i pratice tech by handcoding for better undestanding of code and produce clean code
                 </p>
             </main>
             <div>
                 <button 
-                    onClick={() => Login()}
-                    style={{
-                        padding: "10px 20px",
-                        backgroundColor: "#0f172a",
-                        color: "#ffffff",
-                        border: "none",
-                        borderRadius: "6px",
-                        fontSize: "14px",
-                        cursor: "pointer"
-                    }}
+                    onClick={() => Login()}  //navgitage button
+                    className="px-5 py-2.5 bg-slate-900 text-white rounded-md text-sm font-medium hover:bg-slate-800 transition-colors cursor-pointer border-none"
                 >
                     Login
                 </button>

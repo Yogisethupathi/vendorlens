@@ -1,12 +1,14 @@
-import { useState, type ChangeEvent, type FormEvent } from "react"
+import { useState, useEffect, type ChangeEvent, type FormEvent } from "react"
 import type PremiumVendor from "../Type/Vendor"
 
 // 1. Props Interface: Defines the callback function received from parent (Dashboard)
 interface Props {
-    onAddVendor: (vendor: PremiumVendor) => void
+    onAddVendor: (vendor: PremiumVendor) => Promise<void>
+    editingVendor: PremiumVendor | null
+    onUpdateVendor: (id: string, updateData: Partial<PremiumVendor>) => Promise<void>
 }
 
-export default function CrudOperation({ onAddVendor }: Props) {
+export default function CrudOperation({ onAddVendor, editingVendor, onUpdateVendor }: Props) {
     // 2. Form State: Stores current values for all input & select fields
     const [formData, setFormData] = useState({
         name: "",
@@ -21,6 +23,24 @@ export default function CrudOperation({ onAddVendor }: Props) {
         status: "active" as "active" | "inactive"
     })
 
+    useEffect(() => {
+        if (editingVendor) {
+            setFormData({
+                name: editingVendor.name,
+                company: editingVendor.company,
+                email: editingVendor.email,
+                catogery: editingVendor.catogery,
+                services: editingVendor.services,
+                creditlimit: String(editingVendor.creditlimit),
+                totalInvoices: String(editingVendor.totalInvoices),
+                priority: editingVendor.priority,
+                payment: editingVendor.payment,
+                status: editingVendor.status
+            })
+        }
+    }, [editingVendor])
+    
+
     // 3.input's "name" attribute
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>): void => {
         setFormData({
@@ -30,7 +50,7 @@ export default function CrudOperation({ onAddVendor }: Props) {
     }
 
     // 4."+ Add Vendor"
-    const handleSubmit = (e: FormEvent): void => {
+    const handleSubmit = async(e: FormEvent): Promise<void> => {
         e.preventDefault()
 
         // Validation
@@ -53,8 +73,12 @@ export default function CrudOperation({ onAddVendor }: Props) {
             status: formData.status
         }
 
-        // Send the new vendor to the parent Dashboard's state
-        onAddVendor(newVendor)
+        // Send to parent Dashboard's state (Update if editing, otherwise Create)
+        if (editingVendor?._id) {
+            await onUpdateVendor(editingVendor._id, newVendor)
+        } else {
+            await onAddVendor(newVendor)
+        }
 
         // Reset all form inputs 
         setFormData({
@@ -73,7 +97,7 @@ export default function CrudOperation({ onAddVendor }: Props) {
 
     return (
         <div className="crud-form-container">
-            <h3 className="crud-form-title">Add New Vendor</h3>
+            <h3 className="crud-form-title">{editingVendor ? "Edit Vendor" : "Add New Vendor"}</h3>
             <form onSubmit={handleSubmit} className="crud-form">
                 {/* Text Inputs */}
                 <input
@@ -173,7 +197,7 @@ export default function CrudOperation({ onAddVendor }: Props) {
                 </select>
 
                 <button type="submit" className="crud-btn">
-                    + Add Vendor
+                    {editingVendor ? "Update Vendor" : "+ Add Vendor"}
                 </button>
             </form>
         </div>

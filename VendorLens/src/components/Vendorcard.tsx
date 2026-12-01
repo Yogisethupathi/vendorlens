@@ -3,11 +3,12 @@ import "./Vendorcard.css"
 
 interface Props {
     vendor: PremiumVendor
-    onDelete?: (id: number) => void
-    onToggleStatus?: (id: number) => void
+    onDelete?: (id: string) => void
+    onToggleStatus?: (id: string) => void
+    onEdit?: (vendor: PremiumVendor) => void
 }
 
-export const Vendorcard = ({ vendor, onDelete, onToggleStatus }: Props) => {
+export const Vendorcard = ({ vendor, onDelete, onToggleStatus ,onEdit}: Props) => {
     return (
         <div className="vendor-card">
             <h3>{vendor.name}</h3>
@@ -16,7 +17,7 @@ export const Vendorcard = ({ vendor, onDelete, onToggleStatus }: Props) => {
             <p><strong>Services:</strong> {vendor.services}</p>
             <p><strong>Phone:</strong> {vendor.phone ?? "N/A"}</p>
             <p><strong>Email:</strong> {vendor.email}</p>
-            <p><strong>Credit Limit:</strong> ${vendor.creditlimit.toLocaleString()}</p>
+            <p><strong>Credit Limit:</strong> {vendor.creditlimit.toLocaleString()}</p>
             <p><strong>Total Invoices:</strong> {vendor.totalInvoices}</p>
             <p>
                 <strong>Priority:</strong>{" "}
@@ -31,12 +32,16 @@ export const Vendorcard = ({ vendor, onDelete, onToggleStatus }: Props) => {
                 <span className={`status ${vendor.status}`}>{vendor.status}</span>
             </p>
 
-            {(onDelete || onToggleStatus) && (
+            {(onDelete || onToggleStatus || onEdit) && (
                 <div style={{ display: "flex", gap: "8px", marginTop: "12px" }}>
                     {onToggleStatus && (
                         <button
                             type="button"
-                            onClick={() => onToggleStatus(vendor.id)}
+                            onClick={() => {
+                                if (vendor._id) {
+                                    onToggleStatus(vendor._id)
+                                }
+                            }}
                             className="btn-toggle-status"
                         >
                             Toggle Status
@@ -45,10 +50,23 @@ export const Vendorcard = ({ vendor, onDelete, onToggleStatus }: Props) => {
                     {onDelete && (
                         <button
                             type="button"
-                            onClick={() => onDelete(vendor.id)}
+                            onClick={() => {
+                                if (vendor._id) {
+                                    onDelete(vendor._id)
+                                }
+                            }}
                             className="crud-btn-delete"
                         >
                             Delete
+                        </button>
+                    )}
+                    {onEdit && (
+                        <button
+                            type="button"
+                            onClick={() => onEdit(vendor)}
+                            className="crud-btn-edit"
+                        >
+                            Edit
                         </button>
                     )}
                 </div>

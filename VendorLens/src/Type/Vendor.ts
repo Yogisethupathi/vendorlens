@@ -1,7 +1,8 @@
 export type VendorStatus = "All" | "all" | "active" | "inactive";
 
 export interface Vendor {
-    readonly id: number;
+    _id?: string;
+    readonly id?: number;
     name: string;
     email: string;
     catogery: string;
