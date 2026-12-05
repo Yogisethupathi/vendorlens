@@ -6,9 +6,10 @@ interface Props {
     onAddVendor: (vendor: PremiumVendor) => Promise<void>
     editingVendor: PremiumVendor | null
     onUpdateVendor: (id: string, updateData: Partial<PremiumVendor>) => Promise<void>
+    onCancel:()=>void;
 }
 
-export default function CrudOperation({ onAddVendor, editingVendor, onUpdateVendor }: Props) {
+export default function CrudOperation({ onAddVendor, editingVendor, onUpdateVendor ,onCancel }: Props) {
     // 2. Form State: Stores current values for all input & select fields
     const [formData, setFormData] = useState({
         name: "",
@@ -93,6 +94,23 @@ export default function CrudOperation({ onAddVendor, editingVendor, onUpdateVend
             payment: "pending",
             status: "active"
         })
+    } 
+    //cancelfuntion 
+    const handleCancel =():void=>{
+        setFormData({
+            name: "",
+            company: "",
+            email: "",
+            catogery: "",
+            services: "",
+            creditlimit: "",
+            totalInvoices: "",
+            priority: "medium",
+            payment: "pending",
+            status: "active"
+        })
+
+        onCancel();
     }
 
     return (
@@ -199,6 +217,15 @@ export default function CrudOperation({ onAddVendor, editingVendor, onUpdateVend
                 <button type="submit" className="crud-btn">
                     {editingVendor ? "Update Vendor" : "+ Add Vendor"}
                 </button>
+                {editingVendor && (
+                    <button
+                        type="button"
+                        onClick={handleCancel}
+                        className="crud-cancel-btn"
+                    >
+                        Cancel
+                    </button>
+                )}
             </form>
         </div>
     )
