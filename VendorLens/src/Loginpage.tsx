@@ -14,17 +14,37 @@ export default function Loginpage() {
             ...formData,
             [e.target.name]: e.target.value,
         })
-        console.log(formData)    }
+        }
 
-    const handleSubmit = (e: FormEvent): void => {
+  
+    const handleSubmit = async (e: FormEvent): Promise<void> => {
         e.preventDefault()
-        setFormData({
-            name: "",
-            email: "",
-            password: "",
-        })
-    }
 
+        try {
+            const response = await fetch("http://localhost:3000/api/users", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formData),
+            })
+
+            if (!response.ok) {
+                throw new Error("Failed to submit")
+            }
+
+            const result = await response.json()
+            console.log(result)
+
+            setFormData({
+                name: "",
+                email: "",
+                password: "",
+            })
+        } catch (error) {
+            console.log(error)
+        }
+    }
 
     const inputStyle = {
         width: "100%",

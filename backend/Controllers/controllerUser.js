@@ -1,5 +1,5 @@
 const User = require("../Models/modelUser.js")
-
+const bcrypt = require("bcrypt")
 ///getuser
 
 const getUser = async(req,res) =>{
@@ -22,8 +22,33 @@ try{
         })
     }
 }   
+//post
+const registerUser = async(req,res) =>{
+    try{
+ const {name,email,password} = req.body;
 
+ const hasedPassword = await 
+ bcrypt.hash (password, 10)
+
+ const user = await User.create({
+    name,
+    email,
+    password : hasedPassword
+ });
+ res.status(201).json({
+    message :"user resgistered"
+ })
+    }
+    catch(error){
+        res.status(500).json({
+            success: false,
+            message: error.message
+        })
+    }
+    
+}
 
 module.exports = {
-    getUser
+    getUser,
+    registerUser
 }
