@@ -58,6 +58,12 @@ const vendorSchema = new mongoose.Schema(
         creditlimit: {
             type: Number,
             default: 0
+        },
+        tenantId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Tenant",
+            required: true,
+            index: true
         }
     },
     {

@@ -16,8 +16,10 @@ const loginUser = async (req, res) => {
             })
         }
 
-        const user = await User.findOne({ email })
+        const normalizedEmail = email.trim().toLowerCase()
+        const user = await User.findOne({ email: normalizedEmail })
         if (!user) {
+            console.log("Login failed: user not found for", normalizedEmail)
             return res.status(401).json({
                 success: false,
                 message: "Invalid credentials"
@@ -27,6 +29,7 @@ const loginUser = async (req, res) => {
         // compare password
         const isMatch = await bcrypt.compare(password, user.password)
         if (!isMatch) {
+            console.log("Login failed: password mismatch for", normalizedEmail)
             return res.status(401).json({
                 success: false,
                 message: "Invalid credentials"
@@ -34,7 +37,7 @@ const loginUser = async (req, res) => {
         }
 
         // verify tenant
-        const tenant = await Tenant.findOne({ companyEmail: user.companyEmail })
+        const tenant = await Tenant.findById(user.tenantId)
         if (!tenant || tenant.status !== "active") {
             return res.status(403).json({
                 success: false,
@@ -75,6 +78,33 @@ const loginUser = async (req, res) => {
     }
 }
 
+const getMe = async (req, res) => {
+    try {
+        const user = await User.findOne({
+            _id: req.user.userId,
+            tenantId: req.user.tenantId,
+        }).select("-password")
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found",
+            })
+        }
+
+        return res.status(200).json({
+            success: true,
+            data: user,
+        })
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message,
+        })
+    }
+}
+
 module.exports = {
-    loginUser
+    loginUser,
+    getMe,
 }

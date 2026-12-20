@@ -4,14 +4,14 @@ const Vendor = require("../Models/vendorModel")
 const getVendor = async (req, res) => {
 
     try {
-        const vendors = await Vendor.find()
+        const vendors = await Vendor.find({ tenantId: req.user.tenantId })
         res.status(200).json({
             success: true,
             data: vendors
         })
     }
     catch (error) {
-        res.stauts(500).json({
+        res.status(500).json({
             success: false,
             message: error.message
         })
@@ -22,7 +22,10 @@ const getVendor = async (req, res) => {
 //delete
 const vendorDelete = async (req, res) => {
     try {
-        const vendor = await Vendor.findByIdAndDelete(req.params.id)
+        const vendor = await Vendor.findOneAndDelete({
+            _id: req.params.id,
+            tenantId: req.user.tenantId
+        })
         if (!vendor) {
             return res.status(404).json({
                 succcess: false,
@@ -47,7 +50,11 @@ const vendorDelete = async (req, res) => {
 //create--post
 const createVendor = async (req, res) => {
     try {
-        const vendor = await Vendor.create(req.body)
+        const { tenantId: _ignoredTenantId, ...vendorData } = req.body
+        const vendor = await Vendor.create({
+            ...vendorData,
+            tenantId: req.user.tenantId
+        })
 
         res.status(201).json({
             sucess: true,
@@ -64,11 +71,14 @@ const createVendor = async (req, res) => {
 //update
 const updatevendor = async (req, res) => {
     try {
-        const vendor = await Vendor.findByIdAndUpdate(req.params.id,
-            req.body, {
-            new: true,
-            runValidators: true
-        }
+        const { tenantId: _ignoredTenantId, ...updateData } = req.body
+        const vendor = await Vendor.findOneAndUpdate(
+            { _id: req.params.id, tenantId: req.user.tenantId },
+            updateData,
+            {
+                new: true,
+                runValidators: true
+            }
         )
         if (!vendor) {
             return res.status(404).json({

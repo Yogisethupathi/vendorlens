@@ -22,7 +22,7 @@ export default function SignIn() {
         e.preventDefault()
 
         try {
-            const response = await fetch("http://localhost:3000/api/users/register", {
+            const response = await fetch("http://localhost:3000/api/tenants/register", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -35,7 +35,9 @@ export default function SignIn() {
             }
 
             const result = await response.json()
-            console.log(result)
+          if(response){
+            throw new Error(result.message|| "signup failed")
+          }
 
             setFormData({
                 name: "",

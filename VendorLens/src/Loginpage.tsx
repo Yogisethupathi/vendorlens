@@ -20,7 +20,7 @@ export default function Loginpage() {
         e.preventDefault()
 
         try {
-            const response = await fetch("http://localhost:3000/api/users/login", {
+            const response = await fetch("http://localhost:3000/api/auth/login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -33,7 +33,10 @@ export default function Loginpage() {
             }
 
             const result = await response.json()
-            console.log(result)
+            if (result.token) {
+                localStorage.setItem("token", result.token)
+            }
+            navigate("/Dashboard")
 
             setFormData({
                 name: "",
@@ -97,7 +100,7 @@ export default function Loginpage() {
                 <input
                     type="email"
                     name="email"
-                    placeholder="Email"
+                    placeholder="Personal Email"
                     value={formData.email}
                     onChange={handleChange}
                     style={inputStyle}

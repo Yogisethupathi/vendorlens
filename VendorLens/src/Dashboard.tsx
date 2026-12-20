@@ -14,15 +14,38 @@ export default function Dashboard() {
     const [editvendor, setediVendor] = useState<PremiumVendor | null>(
         null
     )
+    const [currentUser, setCurrentUser] = useState<{ name: string } | null>(null)
 
 
 
 //read get
 useEffect(() => {
     console.log("use effect called")
+    const fetchCurrentUser = async () => {
+        try {
+            const token = localStorage.getItem("token")
+            const response = await fetch("http://localhost:3000/api/auth/me", {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            })
+            if (response.ok) {
+                const result = await response.json()
+                setCurrentUser(result.data)
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    }
+    fetchCurrentUser()
     const fetchVendor = async () => {
         try {
-            const response = await fetch("http://localhost:3000/api/vendors")
+            const token = localStorage.getItem("token")
+            const response = await fetch("http://localhost:3000/api/vendors", {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            })
 
             if (!response.ok) {
                 throw new Error(
@@ -57,8 +80,8 @@ const handleAddVendor = async (newVendor: PremiumVendor):
             {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
-
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${localStorage.getItem("token")}`,
                 },
                 body: JSON.stringify(newVendor)
             })
@@ -85,7 +108,10 @@ const handleDeleteVendor = async (id: string): Promise<void> => {
     try {
         const response = await fetch(`http://localhost:3000/api/vendors/${id}`,
             {
-                method: "DELETE"
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem("token")}`,
+                },
             })
         if (!response.ok) {
             throw new Error("failed to delete")
@@ -109,7 +135,8 @@ const handleUpdateVendor = async (id: string, updateData: Partial<PremiumVendor>
         const response = await fetch(`http://localhost:3000/api/vendors/${id}`, {
             method: "PATCH",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${localStorage.getItem("token")}`,
             },
             body: JSON.stringify(updateData)
         })
@@ -145,7 +172,8 @@ const handleToggleStatus = async (id: string): Promise<void> => {
         const response = await fetch(`http://localhost:3000/api/vendors/${id}`, {
             method: "PATCH",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${localStorage.getItem("token")}`,
             },
             body: JSON.stringify(updateData)
         }
@@ -186,8 +214,15 @@ const filtervendors = filter === "all" || filter === "All"
 return (
     <div>
         <div style={{ padding: "24px", maxWidth: "1200px", margin: "0 auto", fontFamily: "sans-serif" }}>
-            <div style={{ fontSize: "24px", fontWeight: "bold", marginBottom: "20px", color: "#0f172a" }}>
-                VendorLens Dashboard
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
+                <div style={{ fontSize: "24px", fontWeight: "bold", color: "#0f172a" }}>
+                    VendorLens Dashboard
+                </div>
+                {currentUser?.name ? (
+                    <div style={{ fontSize: "14px", fontWeight: 600, color: "#334155", backgroundColor: "#f1f5f9", padding: "6px 14px", borderRadius: "9999px", border: "1px solid #e2e8f0" }}>
+                        {currentUser.name}
+                    </div>
+                ) : null}
             </div>
 
 

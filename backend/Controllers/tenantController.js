@@ -3,7 +3,7 @@ const mongoose = require("mongoose")
 const bcrypt = require("bcrypt")
 const Tenant = require("../Models/modelTenent")
 const User = require("../Models/modelUser")
-
+//signup tenant controller 
 const isNonEmptyString = (val) => typeof val === "string" && val.trim().length > 0
 
 const registerTenant = async (req, res) => {

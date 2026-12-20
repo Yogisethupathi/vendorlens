@@ -1,6 +1,9 @@
 const express = require("express")
 const route = express.Router()
+const authMiddleware = require("../Middleware/authMiddleware")
 const { getVendor, vendorDelete, createVendor , updatevendor} = require("../Controllers/vendorcontroller")
+
+route.use(authMiddleware)
 
 // Get all vendors
 route.get("/", getVendor)
