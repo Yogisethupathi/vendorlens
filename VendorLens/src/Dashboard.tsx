@@ -30,7 +30,7 @@ useEffect(() => {
                 )
             }
             const result = await response.json()
-
+ 
             setVendorList(result.data);
         }
         catch (error) {

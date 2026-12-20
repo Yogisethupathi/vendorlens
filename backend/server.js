@@ -4,6 +4,8 @@ require("dotenv").config({ path: "./app/.env" });
 const connectDB = require("./config/db")
 const vendorRoutes = require("./Routes/vendorRoutes")
 const userRoutes = require("./Routes/userRoutes")
+const authRoutes = require("./Routes/authRoutes")
+const tenantRoutes = require("./Routes/tenantRoutes")
 const app = express()
 const cors = require("cors")
 const PORT = process.env.PORT || 5000
@@ -21,7 +23,9 @@ app.use(express.json());
 // Vendor routes
 
 app.use("/api/vendors", vendorRoutes);
-app.use("/api/users",userRoutes);
+app.use("/api/users",userRoutes)
+app.use("/api/auth", authRoutes)
+app.use("/api/tenants", tenantRoutes);
 //logger files
 
 app.get("/", async (req, res) => {

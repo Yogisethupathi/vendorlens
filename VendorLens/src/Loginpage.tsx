@@ -15,13 +15,12 @@ export default function Loginpage() {
             [e.target.name]: e.target.value,
         })
         }
-
-  
+        
     const handleSubmit = async (e: FormEvent): Promise<void> => {
         e.preventDefault()
 
         try {
-            const response = await fetch("http://localhost:3000/api/users", {
+            const response = await fetch("http://localhost:3000/api/users/login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -41,7 +40,10 @@ export default function Loginpage() {
                 email: "",
                 password: "",
             })
-        } catch (error) {
+            navigate("/Dashboard")
+        } 
+        //catch starts here dont messup
+        catch (error) {
             console.log(error)
         }
     }
@@ -75,7 +77,7 @@ export default function Loginpage() {
                     VendorLens
                 </h1>
                 <h2 style={{ margin: 0, fontSize: "15px", fontWeight: 500, color: "#64748b" }}>
-                    Create an Account
+                    Login to Access the Dashboard
                 </h2>
             </div>
 
@@ -129,7 +131,7 @@ export default function Loginpage() {
                 </button>
                 <button
                     type="button"
-                    onClick={() => navigate("/Dashboard")}
+                    onClick={() => navigate("/signIn")}
                     style={{
                         width: "100%",
                         padding: "10px 20px",
@@ -142,7 +144,7 @@ export default function Loginpage() {
                         cursor: "pointer",
                     }}
                 >
-                    Go to Dashboard
+                    Go to signpage
                 </button>
             </form>
         </div>

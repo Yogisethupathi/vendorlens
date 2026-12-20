@@ -7,31 +7,45 @@ const userSchema = new mongoose.Schema({
     },
     name: {
         type: String,
-        required: "yes required",
+        required: true,
         trim: true
     },
     email: {
         type: String,
         unique: true,
-        required: "yes required",
+        required: true,
+        lowercase: true,
+        trim: true
+    },
+    companyName: {
+        type: String,
+        trim: true
+    },
+    companyEmail: {
+        type: String,
         lowercase: true,
         trim: true
     },
     password: {
         type: String,
-        required: "yes required",
-        trim: true
+        required: true
+    
     },
     role: {
         type: String,
         enum: ["admin", "manager", "employee"],
         default: "employee",
         required: true
+    },
+    tenantId :{
+        type : mongoose.Schema.Types.ObjectId,
+        ref:"Tenant",
+        required:true,
+        index:true
     }
-
-
-}
-)
+}, {
+    timestamps: true
+})
 
 const User = mongoose.model("User", userSchema)
 module.exports = User;

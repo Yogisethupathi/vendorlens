@@ -2,7 +2,8 @@ import {BrowserRouter,Routes,Route} from "react-router-dom"
 import Landingpage from "./Landingpage"
 import Loginpage from "./Loginpage"
 import Dashboard from "./Dashboard"
-import './App.css'
+import SignIn from "./Signpage"
+import './App.css';
 
 function App() {
  
@@ -13,6 +14,7 @@ function App() {
  <Route path="/" element={<Landingpage/>} />
  <Route path="/Login" element={<Loginpage/>} />
  <Route path="/Dashboard" element={<Dashboard/>} />
+ <Route path="/signIn" element={<SignIn/>} />
  </Routes>
  </BrowserRouter>
  </>
